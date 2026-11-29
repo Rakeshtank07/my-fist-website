@@ -1,5 +1,5 @@
   // ====== PRIVACY SETTINGS ======
-    const PASSWORD = '1234'; // <-- yahan apna password badlein
+    const PASSWORD = '2062'; // <-- yahan apna password badlein
 
     // ====== PROFILE DETAILS (yahan apni details likhein) ======
     const PROFILE = {
