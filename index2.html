@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meri Photo</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <!-- Privacy lock screen -->
+  <div class="lock" id="lock">
+    <form class="lock-box" id="lockForm">
+      <h2>🔒 Password Enter</h2>
+    
+      <input type="password" id="pass" placeholder="Password" autocomplete="off" required>
+      <button type="submit">Unlock</button>
+      <small id="err"></small>
+    </form>
+  </div>
+
+  <header>
+    <h1>ANJAL</h1>
+    <p>Photo?</p>
+  </header>
+
+  <main>
+    <figure class="card">
+      <!-- apni image ka naam yahan likhein: photo.jpg -->
+      <img data-src="photo.jpg" alt="Meri photo" id="thumb" draggable="false">
+      <figcaption>
+        <ul class="details">
+          <li><span>Naam</span><b class="p-name"></b></li>
+          <li><span>Father naam</span><b class="p-father"></b></li>
+          <li><span>Age</span><b class="p-age"></b></li>
+        </ul>
+        <small class="hint">Preview ke liye photo par click karein</small>
+      </figcaption>
+    </figure>
+  </main>
+
+  <!-- Preview (lightbox) -->
+  <div class="preview" id="preview">
+    <span class="close" id="close">&times;</span>
+    <div class="preview-box">
+      <img data-src="photo.jpg" alt="Preview" id="previewImg" draggable="false">
+      <ul class="details">
+        <li><span>Naam</span><b class="p-name"></b></li>
+        <li><span>Father ka naam</span><b class="p-father"></b></li>
+        <li><span>Age</span><b class="p-age"></b></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Meri Website</p>
+  </footer>
+
+  <script>
+    // ====== PRIVACY SETTINGS ======
+    const PASSWORD = '1234'; // <-- yahan apna password badlein
+
+    // ====== PROFILE DETAILS (yahan apni details likhein) ======
+    const PROFILE = {
+      name: 'Viresh Rakeshbhai',
+      father: 'Rakeshbhai',
+      age: '18'
+    };
+    document.querySelectorAll('.p-name').forEach(el => el.textContent = PROFILE.name);
+    document.querySelectorAll('.p-father').forEach(el => el.textContent = PROFILE.father);
+    document.querySelectorAll('.p-age').forEach(el => el.textContent = PROFILE.age + ' saal');
+
+    const lock = document.getElementById('lock');
+    const lockForm = document.getElementById('lockForm');
+    const passInput = document.getElementById('pass');
+    const err = document.getElementById('err');
+
+    lockForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (passInput.value === PASSWORD) {
+        // password sahi hone par hi image load hoti hai
+        document.querySelectorAll('img[data-src]').forEach(img => {
+          img.src = img.dataset.src;
+        });
+        lock.classList.add('hide');
+      } else {
+        err.textContent = 'Galat password, dobara try karein';
+        passInput.value = '';
+      }
+    });
+
+    // Right-click, drag aur save shortcuts band
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('dragstart', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+      const k = e.key.toLowerCase();
+      if (e.ctrlKey && (k === 's' || k === 'u' || k === 'p')) e.preventDefault();
+      if (e.key === 'F12') e.preventDefault();
+    });
+    // ==============================
+
+    const thumb = document.getElementById('thumb');
+    const preview = document.getElementById('preview');
+    const closeBtn = document.getElementById('close');
+
+    thumb.addEventListener('click', () => preview.classList.add('show'));
+    closeBtn.addEventListener('click', () => preview.classList.remove('show'));
+    preview.addEventListener('click', (e) => {
+      if (e.target === preview) preview.classList.remove('show');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') preview.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
